@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question / Discussion
+    url: https://github.com/Majkee/aios_website/discussions
+    about: Ask questions and discuss ideas
+  - name: AIOS Main Project
+    url: https://github.com/Majkee/AI_Operating_System
+    about: For issues related to the main AIOS project
