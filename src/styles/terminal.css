@@ -1,0 +1,219 @@
+/* Terminal Container */
+.terminal {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100vh;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: var(--spacing-md);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+  .terminal {
+    margin: 0;
+    border-radius: 0;
+    border: none;
+    height: 100vh;
+  }
+}
+
+/* Terminal Header */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+
+.terminal-header__controls {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-header__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--border);
+  transition: background-color var(--transition-fast);
+}
+
+.terminal-header__dot--red {
+  background-color: #ff5f56;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.terminal-header__dot--red:hover {
+  background-color: #ff3b30;
+  transform: scale(1.1);
+  box-shadow: 0 0 6px rgba(255, 95, 86, 0.5);
+}
+
+.terminal-header__dot--yellow {
+  background-color: #ffbd2e;
+}
+
+.terminal-header__dot--green {
+  background-color: #27c93f;
+}
+
+.terminal-header__title {
+  flex: 1;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: var(--font-size-sm);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  font-family: var(--font-mono);
+}
+
+.terminal-header__title:hover {
+  color: var(--cyan);
+  background-color: rgba(88, 166, 255, 0.1);
+}
+
+.terminal-header__title:active {
+  transform: scale(0.98);
+}
+
+.terminal-header__spacer {
+  width: 54px; /* Match controls width for centering */
+}
+
+/* Terminal Body */
+.terminal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+  scroll-behavior: smooth;
+}
+
+.terminal-body:focus {
+  outline: none;
+}
+
+/* Terminal Output */
+.terminal-output {
+  margin-bottom: var(--spacing-sm);
+  animation: fadeIn 0.2s ease;
+}
+
+.terminal-output--input {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.terminal-output__prompt {
+  color: var(--terminal-prompt);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.terminal-output__command {
+  color: var(--text);
+}
+
+.terminal-output__content {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.terminal-output--error .terminal-output__content {
+  color: var(--red);
+}
+
+.terminal-output--system .terminal-output__content {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* Terminal Input */
+.terminal-input {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-secondary);
+}
+
+.terminal-input__prompt {
+  color: var(--terminal-prompt);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.terminal-input__field {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.terminal-input__text {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  outline: none;
+  caret-color: transparent;
+}
+
+.terminal-input__text::placeholder {
+  color: var(--text-dim);
+}
+
+.terminal-input__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  background-color: var(--terminal-cursor);
+  animation: blink 1s step-end infinite;
+  margin-left: -2px;
+}
+
+.terminal-input--processing .terminal-input__cursor {
+  animation: pulse 0.5s ease infinite;
+}
+
+/* Processing indicator */
+.terminal-processing {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--text-dim);
+  padding: var(--spacing-sm) 0;
+}
+
+.terminal-processing__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,157 @@
+/* Animation Styles */
+
+/* Typing cursor */
+.typewriter__cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  color: var(--terminal-cursor);
+  font-weight: 400;
+}
+
+/* Fade in animation */
+.fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Slide in animation */
+.slide-in {
+  animation: slideIn 0.3s ease forwards;
+}
+
+/* Pulse animation for processing state */
+.pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Scale in for buttons/interactive elements */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 0.2s ease forwards;
+}
+
+/* Shimmer effect for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    var(--bg-tertiary) 50%,
+    var(--bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Glow effect for focus states */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--cyan);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--cyan);
+  }
+}
+
+.glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Typing text animation */
+@keyframes typeIn {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.type-in {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typeIn 2s steps(40, end) forwards;
+}
+
+/* Widget progress bar animation */
+@keyframes progressPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.widget__bar-fill {
+  animation: progressPulse 3s ease-in-out infinite;
+}
+
+/* Stagger children animation helper */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .typewriter__cursor {
+    animation: none;
+    opacity: 1;
+  }
+
+  .fade-in,
+  .slide-in,
+  .scale-in,
+  .type-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    width: auto;
+  }
+
+  .shimmer {
+    animation: none;
+    background: var(--bg-secondary);
+  }
+
+  .glow {
+    animation: none;
+    box-shadow: 0 0 5px var(--cyan);
+  }
+
+  .widget__bar-fill {
+    animation: none;
+  }
+
+  .stagger-children > * {
+    animation: none;
+    opacity: 1;
+  }
+}

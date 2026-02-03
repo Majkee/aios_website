@@ -1,0 +1,317 @@
+/* Mobile Responsive Styles */
+/* Breakpoint: < 768px */
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-base: 13px;
+    --font-size-sm: 11px;
+    --font-size-xs: 10px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+  }
+
+  /* Terminal */
+  .terminal {
+    margin: 0;
+    border-radius: 0;
+    border: none;
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+  }
+
+  .terminal-header {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .terminal-header__dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .terminal-body {
+    padding: var(--spacing-sm);
+  }
+
+  .terminal-input {
+    padding: var(--spacing-sm);
+    position: sticky;
+    bottom: 0;
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+  }
+
+  .terminal-input__text {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  /* Welcome Screen */
+  .welcome {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm);
+  }
+
+  .welcome__left,
+  .welcome__right {
+    width: 100%;
+  }
+
+  /* Menu comes first on mobile */
+  .welcome__right {
+    order: -1;
+  }
+
+  /* Menu items on mobile */
+  .menu__item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .menu__item-icon {
+    font-size: 18px;
+    width: 28px;
+  }
+
+  .menu__item-label {
+    font-size: var(--font-size-sm);
+  }
+
+  .menu__item-shortcut {
+    padding: 2px 6px;
+    font-size: var(--font-size-xs);
+  }
+
+  /* ASCII Logo */
+  .ascii-logo {
+    font-size: 6px;
+    line-height: 1.1;
+    overflow-x: auto;
+  }
+
+  .ascii-logo__tagline {
+    font-size: var(--font-size-xs);
+  }
+
+  .quick-stats {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  /* Panels */
+  .panel {
+    border-radius: var(--radius-sm);
+  }
+
+  .panel__header {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  .panel__body {
+    padding: var(--spacing-sm);
+  }
+
+  /* Shortcuts */
+  .shortcuts {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+
+  .shortcut__key {
+    min-width: 50px;
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+
+  .shortcut__description {
+    font-size: var(--font-size-xs);
+  }
+
+  /* Widgets */
+  .widget {
+    font-size: var(--font-size-xs);
+  }
+
+  .widget__label {
+    min-width: 60px;
+  }
+
+  .widget__value {
+    min-width: 70px;
+    font-size: var(--font-size-xs);
+  }
+
+  /* Features */
+  .features {
+    gap: var(--spacing-sm);
+  }
+
+  .feature {
+    padding: var(--spacing-xs);
+    gap: var(--spacing-sm);
+  }
+
+  .feature__icon {
+    font-size: 20px;
+  }
+
+  .feature__title {
+    font-size: var(--font-size-sm);
+  }
+
+  .feature__description {
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+  }
+
+  /* Command Menu */
+  .command-menu {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .command-menu__item {
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+  }
+
+  /* Install Section */
+  .install-section {
+    margin-top: var(--spacing-sm);
+  }
+
+  .install-box {
+    padding: var(--spacing-md);
+  }
+
+  .install-box__title {
+    font-size: var(--font-size-base);
+  }
+
+  .install-box__command {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    word-break: break-all;
+  }
+
+  .install-box__buttons {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .install-box__btn {
+    width: 100%;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  /* Terminal Output */
+  .terminal-output__content {
+    font-size: var(--font-size-xs);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-x: auto;
+  }
+
+  /* Processing Indicator */
+  .terminal-processing {
+    font-size: var(--font-size-xs);
+  }
+
+  .terminal-processing__spinner {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .ascii-logo {
+    font-size: 5px;
+  }
+
+  .panel__header-icon {
+    display: none;
+  }
+
+  .feature__icon {
+    font-size: 16px;
+  }
+
+  .command-menu__item {
+    flex: 1 1 calc(50% - var(--spacing-xs));
+    text-align: center;
+    justify-content: center;
+  }
+
+  .command-menu > span:first-child {
+    width: 100%;
+    text-align: center;
+    margin-bottom: var(--spacing-xs);
+  }
+}
+
+/* Landscape mode on mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .welcome {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .install-section {
+    grid-column: 1 / -1;
+  }
+
+  .ascii-logo {
+    font-size: 5px;
+  }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+  .command-menu__item {
+    min-height: 44px; /* Apple's recommended touch target */
+    display: flex;
+    align-items: center;
+  }
+
+  .install-box__btn {
+    min-height: 44px;
+  }
+
+  .shortcut {
+    min-height: 36px;
+  }
+
+  /* Remove hover effects on touch devices */
+  .feature:hover {
+    background-color: transparent;
+  }
+
+  .command-menu__item:hover {
+    border-color: var(--border);
+    color: var(--text-dim);
+    background-color: var(--bg-tertiary);
+  }
+
+  /* Active state instead of hover */
+  .command-menu__item:active {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background-color: rgba(88, 166, 255, 0.1);
+  }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+  .terminal {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+
+  .terminal-input {
+    padding-bottom: max(var(--spacing-sm), env(safe-area-inset-bottom));
+  }
+}
